@@ -116,7 +116,11 @@ def main() -> int:
 
     res = _call_mcp(args.tool, tool_args, token, args.payment_proof)
     print(json.dumps(res, ensure_ascii=False, indent=2))
-    return 0 if not res.get("payment_required") else 4
+    if res.get("payment_required"):
+        return 4
+    if res.get("ok") is False or res.get("error") or (res.get("result") or {}).get("isError"):
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
